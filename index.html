@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisaRoute UK | Your Path to the UK</title>
+    <!-- Integrated CSS for a responsive, clean, and cool design -->
+    <style>
+        :root {
+            --primary-blue: #004d99;
+            --secondary-green: #008000;
+            --light-gray: #f4f4f4;
+            --dark-text: #333;
+            --font-family: 'Inter', sans-serif;
+        }
+
+        /* Base styles - Mobile First */
+        body {
+            font-family: var(--font-family);
+            margin: 0;
+            padding: 0;
+            background-color: white;
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 10px;
+        }
+
+        /* Header and Navigation */
+        header {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap; /* Allow wrapping on small screens */
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        nav {
+            display: flex;
+            flex-grow: 1;
+            justify-content: flex-end; /* Push links to the right */
+            margin-top: 10px; /* Space from logo on mobile */
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 0.8rem;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .cta-nav {
+            background-color: white;
+            color: var(--primary-blue) !important;
+            border-radius: 4px;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            margin-left: 10px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #004d99, #0077b6);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .btn-main {
+            display: inline-block;
+            background-color: var(--secondary-green);
+            color: white;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            margin-bottom: 3rem;
+        }
+
+        .btn-main:hover {
+            background-color: #006400;
+            transform: translateY(-2px);
+        }
+
+        .hero-icons {
+            display: flex;
+            flex-direction: column; /* Stack vertically on mobile */
+            gap: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            margin-top: 2rem;
+        }
+
+        .hero-icons div h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .hero-icons div p {
+            margin: 0;
+            opacity: 0.8;
+        }
+
+        /* Content Sections */
+        .content-section {
+            padding: 3rem 0;
+        }
+
+        .content-section:nth-child(even) {
+            background-color: var(--light-gray);
+        }
+        
+        .content-section h3 {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-bottom: 2rem;
+        }
+
+        /* Image Placeholder for "About" Section */
+        .about-image-placeholder {
+            width: 100%;
+            height: 200px; /* Fixed height for visual consistency */
+            background-color: #ccc;
+            border-radius: 8px;
+            margin: 20px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-text);
+            font-weight: bold;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Services Grid */
+        .service-grid {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: 1fr; /* Default: Single column on mobile */
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-image-placeholder {
+            width: 100%;
+            height: 150px;
+            background-color: var(--primary-blue);
+            opacity: 0.8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .card h4 {
+            color: var(--primary-blue);
+            margin: 1rem 0 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            padding: 0 1rem 1.5rem;
+            margin: 0;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-text);
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        /* Tablet and Desktop Styles (Media Query) */
+        @media (min-width: 768px) {
+            
+            header .container {
+                flex-wrap: nowrap;
+            }
+
+            header h1 {
+                font-size: 2rem;
+            }
+
+            nav {
+                margin-top: 0; /* Remove top margin on desktop */
+                justify-content: flex-end;
+            }
+            
+            .hero-icons {
+                flex-direction: row; /* Horizontal layout on desktop */
+                justify-content: space-around;
+            }
+
+            .hero h2 {
+                font-size: 3rem;
+            }
+
+            .service-grid {
+                grid-template-columns: repeat(3, 1fr); /* 3 columns for services */
+            }
+            
+            .about-image-placeholder {
+                height: 300px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>VisaRoute UK</h1>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="application.html" class="cta-nav">Apply Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h2>Your Official Path to the United Kingdom</h2>
+                <p class="tagline">Streamlining the visa application process with clarity, security, and precision.</p>
+                
+                <a href="application.html" class="btn-main">
+                    Apply for Your UK Visa
+                </a>
+                
+                <div class="hero-icons">
+                    <div>
+                        <h3>92 Days</h3>
+                        <p>Average Processing Time</p>
+                    </div>
+                    <div>
+                        <h3>£0 Hidden Fees</h3>
+                        <p>Transparent Pricing</p>
+                    </div>
+                    <div>
+                        <h3>24/7 Support</h3>
+                        <p>Dedicated Assistance</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="content-section">
+            <div class="container">
+                <h3>A Clear Route to Settlement</h3>
+                <p>Navigating UK immigration can be complex. VisaRoute UK simplifies the journey, providing a direct, secure, and user-friendly platform for all visa types, from Skilled Worker to Family Visas. We ensure every step is clearly explained, reducing errors and saving you time.</p>
+                <!-- Image Placeholder to replace travel.jpg -->
+                <div class="about-image-placeholde" style="align-items: center;">
+                    <img src="travel.jpg" alt="" style="width: 50%; align-self: center; ">
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="content-section services">
+            <div class="container">
+                <h3>Our Core Services</h3>
+                <div class="service-grid">
+                    <div class="card">
+                         <!-- Image Placeholder to replace work.jpeg -->
+                        <div class="card-image-placeholder" style="background-color: #0077b6;">
+                            <img src="study.jpg" alt="" style="width: 70%;">
+                        </div>
+                        <h4>Tier 2 (Skilled Worker)</h4>
+                        <p>For those with a job offer from a licensed UK employer, ensuring smooth transition.</p>
+                    </div>
+                    <div class="card">
+                        <!-- Image Placeholder to replace study.jpg -->
+                        <div class="card-image-placeholder" style="background-color: #38a3a5;">
+                           <img src="work.jpeg" alt="" style="width: 70%;">
+                        </div>
+                        <h4>Visitor Visas</h4>
+                        <p>For tourism, business trips, or short-term study, keeping your travel simple.</p>
+                    </div>
+                    <div class="card">
+                        <!-- Image Placeholder to replace visit.jpg -->
+                        <div class="card-image-placeholder" style="background-color: #2a9d8f;">
+                           <img src="visit.jpg" alt="" width="70%">
+                        </div>
+                        <h4>Family & Settlement</h4>
+                        <p>For joining family members or seeking permanent residency, supported every step.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 VisaRoute UK. All Rights Reserved. | Official Guidance & Support.</p>
+        </div>
+    </footer>
+</body>
+</html>

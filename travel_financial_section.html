@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UK Visa Application - Travel & Financial</title>
+    <style>
+        /* Placeholder CSS for form styling - should be in style.css */
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; }
+        .container { width: 90%; max-width: 800px; margin: 0 auto; }
+        header { background: #004d99; color: white; padding: 1em 0; }
+        header h1 { margin: 0; }
+        nav a { color: white; text-decoration: none; padding: 0.5em 1em; }
+        .application-page { padding: 20px 0; }
+        .form-container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); }
+        fieldset { border: 1px solid #ccc; padding: 20px; margin-bottom: 20px; border-radius: 4px; }
+        legend { font-weight: bold; color: #004d99; padding: 0 10px; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input[type="text"], input[type="date"], input[type="number"], textarea, select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .form-footer { margin-top: 20px; text-align: center; }
+        .btn-main { background: #008000; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 1.1em; transition: background 0.3s; }
+        .btn-main:hover { background: #006400; }
+        .disclaimer { font-size: 0.8em; color: #666; margin-top: 10px; }
+        .fee-notice { background-color: #ffdddd; color: #d8000c; padding: 10px; border: 1px solid #d8000c; border-radius: 4px; margin-bottom: 15px; text-align: center; }
+        
+        /* Loading/Success Message CSS */
+        #loadingOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none; /* Hidden by default */
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        #loadingBox {
+            background: white;
+            padding: 30px 50px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            font-size: 1.2em;
+            color: #004d99;
+        }
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border-left-color: #004d99;
+            animation: spin 1s ease infinite;
+            margin: 10px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>VisaRoute UK</h1>
+            <nav>
+                <a href="index.html">Back to Home</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="application-page">
+        <div class="container form-container">
+            <h2>UK Visa Application: Travel & Financial Details</h2>
+            <p class="fee-notice">⚠️ Mandatory Fee Notice: An application fee of €600 is required upon submission.</p>
+
+            <form id="visaForm"> 
+                <fieldset>
+                    <legend>Travel Details</legend>
+                    
+                    <label for="travelDate">Planned Arrival Date in UK *</label>
+                    <input type="date" id="travelDate" name="travelDate" required>
+
+                    <label for="departureDate">Planned Departure Date from UK *</label>
+                    <input type="date" id="departureDate" name="departureDate" required>
+
+                    <label for="ukAddress">Full UK Address/Accommodation Details *</label>
+                    <textarea id="ukAddress" name="ukAddress" rows="3" placeholder="Hotel name, or host's full address and contact." required></textarea>
+                    </fieldset>
+
+                <fieldset>
+                    <legend>Financial Proof (Self-Support)</legend>
+                    
+                    <label for="annualIncome">Annual Income (in EUR) *</label>
+                    <input type="number" id="annualIncome" name="annualIncome" required min="0" placeholder="e.g., 45000">
+
+                    <label for="tripCost">Estimated Total Cost of Trip (in EUR) *</label>
+                    <input type="number" id="tripCost" name="tripCost" required min="0" placeholder="Includes flights, accommodation, and spending money.">
+                </fieldset>
+
+                <fieldset>
+                    <legend>Employment/Ties to Home Country</legend>
+                    
+                    <label for="employerName">Current Employer Name / School Name *</label>
+                    <input type="text" id="employerName" name="employerName" required>
+
+                    <label for="jobTitle">Job Title / Course of Study *</label>
+                    <input type="text" id="jobTitle" name="jobTitle" required>
+                </fieldset>
+
+                <div class="form-footer">
+                    <button type="submit" class="btn-main">Submit Application & Pay €600 Fee</button>
+                    <p class="disclaimer">By submitting, you authorize the charge of the €600 application fee.</p>
+                </div>
+            </form>
+        </div>
+    </main>
+    
+    <div id="loadingOverlay">
+        <div id="loadingBox">
+            <div class="spinner"></div>
+            <p id="loadingText">Processing Submission...</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 VisaRoute UK. All Rights Reserved. | Official Guidance & Support.</p>
+        </div>
+    </footer>
+
+<script>
+    // 1. Get the form element and necessary IDs
+    const form = document.getElementById('visaForm');
+    const submitButton = form.querySelector('.btn-main'); // Selects the submit button by its class
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const loadingBox = document.getElementById('loadingBox');
+    
+    // Define your Formspree endpoint and the page to redirect to
+    const formspreeEndpoint = 'https://formspree.io/f/xgvnbwzp'; // Your Formspree ID
+    const redirectURL = 'confirmation_page.html'; // Changed to a generic confirmation page
+
+    form.addEventListener('submit', async function(event) {
+        event.preventDefault(); // Stop the default form submission (browser redirect)
+
+        // Show Loading Overlay
+        loadingOverlay.style.display = 'flex';
+        loadingBox.innerHTML = '<div class="spinner"></div><p id="loadingText">Processing Submission...</p>';
+        submitButton.disabled = true;
+
+        // 2. Prepare the form data for Formspree
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+
+        try {
+            // 3. Send data to Formspree asynchronously and WAIT for the response
+            const response = await fetch(formspreeEndpoint, {
+                method: 'POST',
+                headers: {
+                    // CRITICAL: Must use application/json for CORS with fetch
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
+
+            // 4. Check for success
+            if (response.ok) {
+                // Submission successful! Show success message and redirect
+                loadingBox.innerHTML = `
+                    <h3 style="color:#008000;">✅ Success!</h3>
+                    <p>Application received. Redirecting...</p>
+                `;
+                
+                // Wait briefly for user to see success message, then redirect
+                setTimeout(() => {
+                    window.location.href = redirectURL; 
+                }, 1500); 
+                
+            } else {
+                // Submission failed (e.g., validation, Formspree spam filter)
+                const errorData = await response.json();
+                console.error('Formspree submission failed:', errorData);
+
+                // Show error message and hide overlay
+                loadingBox.innerHTML = `
+                    <h3 style="color:#d8000c;">❌ Error</h3>
+                    <p>Submission failed: ${errorData.error || 'Please try again.'}</p>
+                `;
+                setTimeout(() => {
+                    loadingOverlay.style.display = 'none';
+                    submitButton.disabled = false;
+                    submitButton.textContent = 'Submit Application & Pay €600 Fee';
+                }, 3000);
+            }
+        } catch (error) {
+            // Handle network errors (e.g., internet connection lost)
+            console.error('Network error:', error);
+            
+            // Show network error message and hide overlay
+            loadingBox.innerHTML = `
+                <h3 style="color:#d8000c;">⚠️ Network Issue</h3>
+                <p>A connection error occurred. Check your internet.</p>
+            `;
+            setTimeout(() => {
+                loadingOverlay.style.display = 'none';
+                submitButton.disabled = false;
+                submitButton.textContent = 'Submit Application & Pay €600 Fee';
+            }, 3000);
+        }
+    });
+</script>
+</body>
+</html>
